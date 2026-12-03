@@ -46,8 +46,10 @@ if ! command -v node >/dev/null 2>&1 && ! command -v deno >/dev/null 2>&1; then
   echo "未偵測到 JS runtime（node/deno），yt-dlp 需要它。嘗試 apt-get 安裝 nodejs…"
   if command -v apt-get >/dev/null 2>&1; then
     apt-get update -qq && apt-get install -y nodejs
-  else
-    echo "錯誤：需要 JS runtime（node 或 deno），請手動安裝後重跑 install.sh。" >&2
+  fi
+  # 再確認：apt 可能因權限不足或找不到套件而默默失敗
+  if ! command -v node >/dev/null 2>&1 && ! command -v deno >/dev/null 2>&1; then
+    echo "錯誤：無法安裝 JS runtime（node/deno）。請以 root 執行（sudo ./install.sh），或手動安裝後重跑。" >&2
     exit 1
   fi
 fi
