@@ -1,0 +1,8 @@
+# 執行時才產生的目錄（install.sh / download.sh 產生）
+bin/
+downloads/
+report/
+
+# 下載中暫存
+*.part
+*.ytdl

@@ -1,0 +1,6 @@
+docs/
+bin/
+downloads/
+report/
+*.part
+.git
