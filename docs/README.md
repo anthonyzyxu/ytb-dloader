@@ -42,5 +42,5 @@ project_youtube_download/
 ## 目前狀態（2026-12-03）
 
 - 功能完成、已驗證：**63 項 stub 測試** + **單一影片 / 播放清單兩個真實 smoke test** 全部通過。
-- **非 git repo**：交付物是純 folder，無版本控制（這是刻意的設計選擇，見 handover.md）。
+- **git repo（branch `main`）**：本機已用 git 管版（`.gitignore` 排除產物目錄）。伺服器上仍只放 4 個出貨檔、無 git。
 - 已透過 Docker staging（`ubuntu:26.04` 容器）抓到並修掉 4 個「stub 測不到」的真實環境 bug，詳見 handover.md。

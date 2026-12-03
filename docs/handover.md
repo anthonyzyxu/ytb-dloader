@@ -18,7 +18,7 @@
 | **yt-dlp 2026 需要 JS runtime → 裝 node** | yt-dlp 2026 抓 YouTube 需要 JS runtime（deno 預設、node 需 `--js-runtimes node`）。選 node 因為 apt 一條命令最簡單。 |
 | **播放清單「逐個下載」而非讓 yt-dlp 一次跑** | 為了「逐筆 report」與「失敗不中斷」。代價：`%(playlist_index)s` 逐個下載時是 `NA`，改用 bash 迴圈計數編檔名。 |
 | **純文字 report（第 1 行摘要 + append 歷史）** | 使用者選「純文字檔」。摘要每 10 筆才重寫（避免 O(N²)）。 |
-| **非 git repo** | 交付物是純 folder、伺服器無 git。代價：無版本歷史；改動請自行備份。 |
+| **git repo（branch `main`）** | 交付物是純 folder，但本機用 git 管版（`.gitignore` 排除產物目錄）。伺服器上仍只放那 4 個出貨檔、無 git。 |
 | **測試用 stub yt-dlp** | 不用真實網路就能測邏輯。代價：stub 是「模擬」yt-dlp，測不到真實行為（見 §4）。 |
 
 ## 3. Docker staging 抓出的 4 個真 bug（stub 測不到，都已修）
@@ -39,14 +39,12 @@
 - **yt-dlp 不能自更新**：`yt-dlp_linux` 是自含式 binary、`-U` 無效。更新 = 刪 `bin/yt-dlp` 重跑 `install.sh`（YouTube 改版偶爾會讓舊 yt-dlp 失效）。
 - **report.log 無限增長**：每筆一行、很小，長期可加 logrotate。
 - **install.sh 裝 node 需 sudo**：第一次安裝要 root/sudo（裝 nodejs），之後 download.sh 不用。
-- **非 git repo**：無版本控制、無 commit 歷史。
 
 ## 5. 接下來可做的事（TODO / 選做）
 
 1. 加磁碟空間檢查（下載前 `df` 判斷）。
 2. 可選加 ffmpeg 解鎖高畫質合併（需重新與使用者確認，因為與「不轉檔」衝突）。
 3. 把部署流程自動化（見 deployment.md）。
-4. 若改成 git repo，把 `.dockerignore` 裡的產物目錄也加進 `.gitignore`。
 
 ## 6. 接手建議的順序
 

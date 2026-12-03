@@ -64,6 +64,6 @@ docker run --rm ytdl-staging bash tests/smoke.sh "<一個真實影片或播放�
 - **變數緊鄰中文標點**：`"$VAR，"` 會把後面的多位元組位元組吃進變數名 → `unbound variable`。一律用 `${VAR}`。
 - **`set -e` + 命令替換**：`out="$(可能失敗的指令)"` 失敗時，`set -e` 會在 `rc=$?` 前就中止。用 `if out="$(...)"; then rc=0; else rc=$?; fi`。
 
-## 8. 沒有 git
+## 8. git
 
-專案刻意不進 git（交付物是純 folder）。改動前建議先手動備份，或自建 git repo 自行管理。
+專案已進 git（branch `main`）。`.gitignore` 排除執行時產生的 `bin/` `downloads/` `report/` 與 `*.part`。改完記得 commit。
