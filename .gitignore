@@ -6,3 +6,16 @@ report/
 # 下載中暫存
 *.part
 *.ytdl
+
+# 媒體檔案（防止誤提交到 git）
+*.mp4
+*.mp3
+*.webm
+*.mkv
+*.m4a
+*.opus
+*.flac
+*.ogg
+*.mov
+*.avi
+*.wav
