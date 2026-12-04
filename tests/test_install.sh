@@ -46,12 +46,15 @@ assert_eq "$rc" "1" "安裝失敗退出碼 1"
 assert_contains "$out" "錯誤" "失敗時印錯誤訊息"
 
 # 無 node（且無 apt）→ 退出 1 + 提示 JS runtime
-rm -rf "$TMP/bin"
-set +e
-out="$( cd "$TMP" && YTDLP_URL="file://$TMP/fake-ytdlp" PATH="/usr/bin:/bin" bash install.sh 2>&1 )"
-rc=$?
-set -e
-assert_eq "$rc" "1" "無 node 且無 apt：退出碼 1"
-assert_contains "$out" "JS runtime" "無 node：提示 JS runtime 錯誤"
+# 僅在「無 apt」的環境（例如 macOS）跑；Linux 容器有 apt、此分支不可達
+if ! command -v apt-get >/dev/null 2>&1; then
+  rm -rf "$TMP/bin"
+  set +e
+  out="$( cd "$TMP" && YTDLP_URL="file://$TMP/fake-ytdlp" PATH="/usr/bin:/bin" bash install.sh 2>&1 )"
+  rc=$?
+  set -e
+  assert_eq "$rc" "1" "無 node 且無 apt：退出碼 1"
+  assert_contains "$out" "JS runtime" "無 node：提示 JS runtime 錯誤"
+fi
 
 finish

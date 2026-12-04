@@ -18,7 +18,8 @@ RUN bash tests/test_report.sh \
  && bash tests/test_install.sh \
  && bash tests/test_download.sh \
  && bash tests/test_integration.sh \
- && echo "=== 63 項 stub 測試全通過 ==="
+ && bash tests/test_sudo_chown.sh \
+ && echo "=== 63 項 stub 測試 + sudo chown 測試全通過 ==="
 
 # 2) 真實 install.sh（需網路）— 抓官方 yt-dlp 並驗證版本
 RUN ./install.sh \

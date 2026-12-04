@@ -56,4 +56,11 @@ fi
 
 source "$SCRIPT_DIR/lib/report.sh"
 report_init "$REPORT_DIR/report.log"
+
+# 若透過 sudo 執行（SUDO_USER 有值），把產物歸還給原始使用者，
+# 避免之後以非 root 身分跑 download.sh 時寫不進 bin/downloads/report
+if [[ -n "${SUDO_USER:-}" ]]; then
+  chown -R "$SUDO_USER:" "$BIN_DIR" "$DL_DIR" "$REPORT_DIR"
+fi
+
 echo "初始化完成：下載目錄 ${DL_DIR}、report ${REPORT_DIR}/report.log"
