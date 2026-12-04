@@ -4,7 +4,7 @@
 
 ## 1. 這個專案是什麼、做到哪了
 
-一個 **YouTube 影片/播放清單下載器**。交付形式：一個自包含 folder，整包搬到無 Claude 的 Xubuntu 26.04 伺服器上，跑 `./install.sh` 裝好，之後 `./download.sh "<url>"` 就能下載單一影片或遍歷播放清單。結果存子資料夾，純文字 report 隨時查。
+一個 **ytb 影片/播放清單下載器**。交付形式：一個自包含 folder，整包搬到無 Claude 的 Xubuntu 26.04 伺服器上，跑 `./install.sh` 裝好，之後 `./download.sh "<url>"` 就能下載單一影片或遍歷播放清單。結果存子資料夾，純文字 report 隨時查。
 
 **目前狀態**：功能完成、已驗證。63 項 stub 測試 + 單一影片/播放清單兩個真實 smoke test 全通過。
 
@@ -15,7 +15,7 @@
 | **bash + yt-dlp，不包 Python/Node 一層** | 純下載零額外依賴，最抗伺服器環境變動。 |
 | **yt-dlp 用 `yt-dlp_linux` 自含式 binary** | 官方 `yt-dlp` 資產其實是 Python zipapp（需系統 Python）；`yt-dlp_linux` 內建 Python，免 sudo。 |
 | **只下載不轉檔（`-f b`）** | 使用者明確定義。代價：單檔格式上限通常只有 **360p**（高解析度都是 DASH 分離檔、需 ffmpeg 合併）。 |
-| **yt-dlp 2026 需要 JS runtime → 裝 node** | yt-dlp 2026 抓 YouTube 需要 JS runtime（deno 預設、node 需 `--js-runtimes node`）。選 node 因為 apt 一條命令最簡單。 |
+| **yt-dlp 2026 需要 JS runtime → 裝 node** | yt-dlp 2026 抓 ytb 需要 JS runtime（deno 預設、node 需 `--js-runtimes node`）。選 node 因為 apt 一條命令最簡單。 |
 | **播放清單「逐個下載」而非讓 yt-dlp 一次跑** | 為了「逐筆 report」與「失敗不中斷」。代價：`%(playlist_index)s` 逐個下載時是 `NA`，改用 bash 迴圈計數編檔名。 |
 | **純文字 report（第 1 行摘要 + append 歷史）** | 使用者選「純文字檔」。摘要每 10 筆才重寫（避免 O(N²)）。 |
 | **git repo（branch `main`）** | 交付物是純 folder，但本機用 git 管版（`.gitignore` 排除產物目錄）。伺服器上仍只放那 4 個出貨檔、無 git。 |
@@ -36,7 +36,7 @@
 
 - **畫質上限 360p**：不轉檔的代價。要更高畫質 → 裝 ffmpeg + `-f bv*+ba/b`（但這就變成「合併」了）。
 - **無磁碟空間檢查**：大播放清單可能塞滿磁碟。建議加「下載前檢查剩餘空間」。
-- **yt-dlp 不能自更新**：`yt-dlp_linux` 是自含式 binary、`-U` 無效。更新 = 刪 `bin/yt-dlp` 重跑 `install.sh`（YouTube 改版偶爾會讓舊 yt-dlp 失效）。
+- **yt-dlp 不能自更新**：`yt-dlp_linux` 是自含式 binary、`-U` 無效。更新 = 刪 `bin/yt-dlp` 重跑 `install.sh`（ytb 改版偶爾會讓舊 yt-dlp 失效）。
 - **report.log 無限增長**：每筆一行、很小，長期可加 logrotate。
 - **install.sh 裝 node 需 sudo**：第一次安裝要 root/sudo（裝 nodejs），之後 download.sh 不用。
 

@@ -1,4 +1,4 @@
-# YouTube Downloader 實作計畫
+# ytb Downloader 實作計畫
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -218,4 +218,4 @@ Expected: PASS。
 
 - [ ] **Step 5: 手動 smoke 驗證**（需網路，人工執行一次）
 
-用一個真實 YouTube 影片 URL 與一個真實播放清單 URL 各跑一次 `./download.sh`，確認 `downloads/` 出現檔案、`report/report.log` 有對應記錄；並確認 `ytdlp --print after_move:` 的 WHEN 關鍵字在已安裝版本可用（若該版本用詞不同，依 `yt-dlp --help` 更正後重跑 Task 3 測試）。
+用一個真實 ytb 影片 URL 與一個真實播放清單 URL 各跑一次 `./download.sh`，確認 `downloads/` 出現檔案、`report/report.log` 有對應記錄；並確認 `ytdlp --print after_move:` 的 WHEN 關鍵字在已安裝版本可用（若該版本用詞不同，依 `yt-dlp --help` 更正後重跑 Task 3 測試）。

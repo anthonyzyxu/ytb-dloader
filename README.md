@@ -1,4 +1,4 @@
-# YouTube 下載器
+# ytb 下載器
 
 自包含的下載工具：把整個 folder 搬到伺服器（無需 Claude、無需 Python），跑一次安裝腳本，之後就能下載單一影片或遍歷播放清單。結果存子資料夾，純文字 report 隨時可查進度。
 
@@ -13,7 +13,7 @@
 
 - Xubuntu 26.04（或其他含 `curl` 的 Linux）
 - 對外網路（下載 yt-dlp 與影片）
-- JS runtime：**node**（yt-dlp 2026 抓 YouTube 需要）。`install.sh` 若偵測不到 node/deno，會用 `apt-get` 自動安裝 nodejs（需 sudo/root）
+- JS runtime：**node**（yt-dlp 2026 抓 ytb 需要）。`install.sh` 若偵測不到 node/deno，會用 `apt-get` 自動安裝 nodejs（需 sudo/root）
 
 ## 安裝
 
@@ -26,8 +26,8 @@
 ## 使用
 
 ```bash
-./download.sh "https://www.youtube.com/watch?v=xxxx"        # 單一影片
-./download.sh "https://www.youtube.com/playlist?list=xxxx"  # 播放清單（逐個下載）
+./download.sh "https://www.ytb.com/watch?v=xxxx"        # 單一影片
+./download.sh "https://www.ytb.com/playlist?list=xxxx"  # 播放清單（逐個下載）
 ```
 
 一個腳本自動判別：單一影片下到 `downloads/`；播放清單下到 `downloads/<清單名>/`（檔案名含播放序號，維持順序）。

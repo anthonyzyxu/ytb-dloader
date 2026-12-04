@@ -10,7 +10,7 @@
 | 4 | [testing.md](testing.md) | 測試策略：三層測試、stub yt-dlp 原理、smoke test、每層各自抓什麼。 |
 | 5 | [deployment.md](deployment.md) | 部署：交付物、上線前檢查清單、伺服器實測步驟、運維（觸發/告警/更新）。 |
 
-另有一份原始實作計畫在 `docs/superpowers/plans/2026-12-02-youtube-downloader.md`（開發過程產物，非必讀）。
+另有一份原始實作計畫在 `docs/superpowers/plans/2026-12-02-ytb-downloader.md`（開發過程產物，非必讀）。
 
 ## 專案一句話
 

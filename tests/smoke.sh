@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # smoke.sh — 用真實 yt-dlp 下載一個真實影片/播放清單，做端到端驗證。
-# 用法：bash tests/smoke.sh "<youtube 影片或播放清單 URL>"
+# 用法：bash tests/smoke.sh "<ytb 影片或播放清單 URL>"
 # 注意：會清空本專案的 downloads/ 與 report/（在容器內跑，無害）。
 set -euo pipefail
 

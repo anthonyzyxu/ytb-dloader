@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# download.sh — 下載 YouTube 單一影片或遍歷播放清單。
-# 用法：./download.sh "<youtube 影片或播放清單 URL>"
+# download.sh — 下載 ytb 單一影片或遍歷播放清單。
+# 用法：./download.sh "<ytb 影片或播放清單 URL>"
 # 單一影片 → downloads/；播放清單 → downloads/<清單名>/
 # report：report/report.log（第 1 行摘要，之後逐筆歷史）
 set -euo pipefail
@@ -13,7 +13,7 @@ LOG="$REPORT_DIR/report.log"
 source "$SCRIPT_DIR/lib/report.sh"
 
 usage() {
-  echo "用法：$0 \"<youtube 影片或播放清單 URL>\""
+  echo "用法：$0 \"<ytb 影片或播放清單 URL>\""
   echo "  單一影片 → downloads/；播放清單 → downloads/<清單名>/"
   echo "  進度與結果：report/report.log"
 }
